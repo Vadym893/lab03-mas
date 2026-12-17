@@ -53,3 +53,11 @@ def test_render_report():
         }
     )
     assert "| US-3 | Нагадування | 5 | Ігор |" in report and "**High** US-3" in report
+
+
+def test_story_cannot_be_selected_and_deferred():
+    both = {**PLAN, "deferred": ["US-4", "US-1"]}
+    assert any(
+        "одночасно в спринті і серед відкладених" in i
+        for i in capacity_issues(both, EST, 13)
+    )

@@ -103,3 +103,16 @@ def test_request_without_capacity_is_rejected_without_llm():
     result = asyncio.run(run_once(build_workflow(model), "- US-1 вхід\n- US-2 картки"))
     assert model.calls == []
     assert any("Запит відхилено" in r["text"] for r in result["trace"])
+
+
+def test_over_capacity_after_last_plan_is_not_approved():
+    result, _model = run(
+        {
+            MARK["est"]: [EST],
+            MARK["plan"]: [PLAN_OVER],
+            MARK["risk"]: [RISKS],
+            MARK["sm"]: [APPROVE],
+        }
+    )
+    assert result["state"]["stop_reason"] == "capacity_violation"
+    assert "Порушення місткості" in result["state"]["report"]
