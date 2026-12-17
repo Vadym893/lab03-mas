@@ -1,14 +1,14 @@
 == 5. Lint і інтеграційний тест
   ▸ uv sync --dev --extra lint
 Resolved 183 packages in 1ms
-Installed 3 packages in 24ms
+Installed 3 packages in 14ms
  + codespell==2.4.3
  + ruff==0.17.7
  + ty==1.4.0
   ▸ uv run ruff check .
 All checks passed!
   ▸ uv run ruff format . --check
-25 files already formatted
+35 files already formatted
   ▸ uv run codespell
   ▸ uv run ty check .
 All checks passed!
@@ -32,4 +32,4 @@ tests/integration/test_server_e2e.py::test_agent_card PASSED             [100%]
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-========================= 4 passed, 1 warning in 2.90s =========================
+========================= 4 passed, 1 warning in 3.01s =========================

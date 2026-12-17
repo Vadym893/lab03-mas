@@ -27,4 +27,4 @@ tests/unit/test_workflow.py::test_request_without_capacity_is_rejected_without_l
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 12 passed, 1 warning in 1.23s =========================
+======================== 12 passed, 1 warning in 1.16s =========================

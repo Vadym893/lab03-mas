@@ -1,0 +1,11 @@
+id,system,stories,estimate_issues,capacity,planned_sp,capacity_issues,assignees,risks,high_risks,plans,stop_reason,llm_calls,tokens,seconds
+R1,team,5,0,20,13,0,2,3,1,2,approved,7,9312,15.57
+R1,solo,5,0,20,18,0,2,3,1,1,single call,1,1204,2.57
+R2,team,4,0,13,13,0,2,4,2,1,approved,4,4426,3.3
+R2,solo,4,0,13,13,0,2,2,1,1,single call,1,989,3.7
+R3,team,7,0,30,29,0,4,4,2,1,approved,4,6209,6.78
+R3,solo,7,0,30,27,0,4,3,1,1,single call,1,1348,2.67
+R4,team,4,0,8,5,0,2,2,1,2,approved,7,7073,25.7
+R4,solo,4,0,8,8,0,1,2,1,1,single call,1,973,4.76
+R5,team,5,0,25,26,2,3,3,1,3,approved,6,6953,10.72
+R5,solo,5,0,25,24,0,3,3,1,1,single call,1,970,2.2
