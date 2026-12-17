@@ -36,7 +36,10 @@ def build_workflow(model: BaseLlm | str) -> Workflow:
 
 
 root_agent = build_workflow(
-    Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=3))
+    Gemini(
+        model=MODEL,
+        retry_options=types.HttpRetryOptions(attempts=6, initial_delay=5, max_delay=60),
+    )
 )
 
 app = App(root_agent=root_agent, name="app")

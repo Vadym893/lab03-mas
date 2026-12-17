@@ -84,7 +84,10 @@ def main() -> None:
     if request.startswith("@"):
         request = Path(request[1:]).read_text(encoding="utf-8")
 
-    model = Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=3))
+    model = Gemini(
+        model=MODEL,
+        retry_options=types.HttpRetryOptions(attempts=6, initial_delay=5, max_delay=60),
+    )
     agent = {"team": build_workflow, "solo": build_solo_agent}[args.mode](model)
     result = asyncio.run(run_once(agent, request))
 

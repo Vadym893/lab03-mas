@@ -83,7 +83,10 @@ def main() -> None:
     from app.agent import MODEL, build_workflow
     from app.baseline import build_solo_agent
 
-    model = Gemini(model=MODEL, retry_options=types.HttpRetryOptions(attempts=3))
+    model = Gemini(
+        model=MODEL,
+        retry_options=types.HttpRetryOptions(attempts=6, initial_delay=5, max_delay=60),
+    )
     requests = json.loads((HERE / "requests.json").read_text(encoding="utf-8"))
     rows = asyncio.run(
         experiment(build_workflow(model), build_solo_agent(model), requests)

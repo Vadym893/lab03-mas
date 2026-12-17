@@ -29,7 +29,9 @@ load_dotenv()
 allow_origins = (
     os.getenv("ALLOW_ORIGINS", "").split(",") if os.getenv("ALLOW_ORIGINS") else None
 )
-otel_to_cloud = True
+otel_to_cloud = (
+    os.getenv("OTEL_TO_CLOUD", "false").lower() == "true"
+)  # без Google Cloud ADC
 # Cloud Run marks about one request every 10 s per instance as sampled
 # (https://cloud.google.com/run/docs/trace), and a load balancer or caller can do
 # the same on GKE. The default sampler follows that flag and drops every span of
