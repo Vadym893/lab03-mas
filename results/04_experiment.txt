@@ -1,6 +1,58 @@
 == 4. Експеримент: команда проти одного агента (5 запитів)
 Node execution failed with exception
 Traceback (most recent call last):
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
+    response = await maybe_without_genai_instrumentation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8629, in generate_content
+    response = await self._generate_content_with_continuation(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
+    response = await self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1973, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h55m51.232395115s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28551s'}]}}
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 176, in run
     await self._execute_node(ctx, node_input)
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner.py", line 421, in _execute_node
@@ -60,6 +112,17 @@ Traceback (most recent call last):
     async for llm_response in timed:
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 1119, in time_model_awaits
     async for response in responses:
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 413, in generate_content_async
+    raise _ResourceExhaustedError(ce) from ce
+google.adk.models.google_llm._ResourceExhaustedError: 
+On how to mitigate this issue, please refer to:
+
+https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted
+
+
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h55m51.232395115s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28551s'}]}}
+Root node sprint_team failed.
+Traceback (most recent call last):
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
     response = await maybe_without_genai_instrumentation(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -69,54 +132,47 @@ Traceback (most recent call last):
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
     response = await self._generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7002, in _generate_content
-    request_dict = _GenerateContentParameters_to_mldev(
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 1667, in _GenerateContentParameters_to_mldev
-    _GenerateContentConfig_to_mldev(
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 1280, in _GenerateContentConfig_to_mldev
-    t.t_schema(api_client, getv(from_object, ['response_schema'])),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_transformers.py", line 898, in t_schema
-    return types.Schema.model_validate(schema)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/pydantic/main.py", line 792, in model_validate
-    return cls.__pydantic_validator__.validate_python(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-pydantic_core._pydantic_core.ValidationError: 7 validation errors for Schema
-properties.items.items.properties.points.enum.0
-  Input should be a valid string [type=string_type, input_value=1, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.1
-  Input should be a valid string [type=string_type, input_value=2, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.2
-  Input should be a valid string [type=string_type, input_value=3, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.3
-  Input should be a valid string [type=string_type, input_value=5, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.4
-  Input should be a valid string [type=string_type, input_value=8, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.5
-  Input should be a valid string [type=string_type, input_value=13, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.6
-  Input should be a valid string [type=string_type, input_value=21, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-Root node sprint_team failed.
-Traceback (most recent call last):
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
-    await root_ctx._run_node_internal(  # pylint: disable=protected-access
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
-    return await _dynamic_node_scheduler.run_node_internal(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
-    raise DynamicNodeFailError(
-google.adk.workflow._errors.DynamicNodeFailError: Dynamic node sprint_team failed
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1973, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h55m51.232395115s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28551s'}]}}
 
-During handling of the above exception, another exception occurred:
+The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/runners.py", line 873, in _cleanup_root_task
@@ -182,6 +238,16 @@ Traceback (most recent call last):
     async for llm_response in timed:
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 1119, in time_model_awaits
     async for response in responses:
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 413, in generate_content_async
+    raise _ResourceExhaustedError(ce) from ce
+google.adk.models.google_llm._ResourceExhaustedError: 
+On how to mitigate this issue, please refer to:
+
+https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted
+
+
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h55m51.232395115s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28551s'}]}}
+Traceback (most recent call last):
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
     response = await maybe_without_genai_instrumentation(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -191,53 +257,47 @@ Traceback (most recent call last):
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
     response = await self._generate_content(
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7002, in _generate_content
-    request_dict = _GenerateContentParameters_to_mldev(
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 1667, in _GenerateContentParameters_to_mldev
-    _GenerateContentConfig_to_mldev(
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 1280, in _GenerateContentConfig_to_mldev
-    t.t_schema(api_client, getv(from_object, ['response_schema'])),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_transformers.py", line 898, in t_schema
-    return types.Schema.model_validate(schema)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/pydantic/main.py", line 792, in model_validate
-    return cls.__pydantic_validator__.validate_python(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-pydantic_core._pydantic_core.ValidationError: 7 validation errors for Schema
-properties.items.items.properties.points.enum.0
-  Input should be a valid string [type=string_type, input_value=1, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.1
-  Input should be a valid string [type=string_type, input_value=2, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.2
-  Input should be a valid string [type=string_type, input_value=3, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.3
-  Input should be a valid string [type=string_type, input_value=5, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.4
-  Input should be a valid string [type=string_type, input_value=8, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.5
-  Input should be a valid string [type=string_type, input_value=13, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.6
-  Input should be a valid string [type=string_type, input_value=21, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-Traceback (most recent call last):
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/workflow/_node_runner_utils.py", line 273, in _drive_root_node
-    await root_ctx._run_node_internal(  # pylint: disable=protected-access
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/agents/context.py", line 521, in _run_node_internal
-    return await _dynamic_node_scheduler.run_node_internal(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/workflow/_dynamic_node_scheduler.py", line 859, in run_node_internal
-    raise DynamicNodeFailError(
-google.adk.workflow._errors.DynamicNodeFailError: Dynamic node sprint_team failed
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7026, in _generate_content
+    response = await self._api_client.async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2119, in async_request
+    result = await self._async_request(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 2052, in _async_request
+    return await self._async_retry(  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 112, in __call__
+    do = await self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 157, in iter
+    result = await action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/_utils.py", line 111, in inner
+    return call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 413, in exc_check
+    raise retry_exc.reraise()
+          ^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/__init__.py", line 184, in reraise
+    raise self.last_attempt.result()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py", line 116, in __call__
+    result = await fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_api_client.py", line 1973, in _async_request_once
+    await errors.APIError.raise_for_async_response(response)
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 279, in raise_for_async_response
+    await cls.raise_error_async(status_code, response_json, response)
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/errors.py", line 301, in raise_error_async
+    raise ClientError(status_code, response_json, response)
+google.genai.errors.ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h55m51.232395115s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28551s'}]}}
 
-During handling of the above exception, another exception occurred:
+The above exception was the direct cause of the following exception:
 
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
@@ -338,48 +398,12 @@ Traceback (most recent call last):
     async for llm_response in timed:
   File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/telemetry/_instrumentation.py", line 1119, in time_model_awaits
     async for response in responses:
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 385, in generate_content_async
-    response = await maybe_without_genai_instrumentation(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8629, in generate_content
-    response = await self._generate_content_with_continuation(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 8428, in _generate_content_with_continuation
-    response = await self._generate_content(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 7002, in _generate_content
-    request_dict = _GenerateContentParameters_to_mldev(
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 1667, in _GenerateContentParameters_to_mldev
-    _GenerateContentConfig_to_mldev(
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/models.py", line 1280, in _GenerateContentConfig_to_mldev
-    t.t_schema(api_client, getv(from_object, ['response_schema'])),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/genai/_transformers.py", line 898, in t_schema
-    return types.Schema.model_validate(schema)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/pydantic/main.py", line 792, in model_validate
-    return cls.__pydantic_validator__.validate_python(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-pydantic_core._pydantic_core.ValidationError: 7 validation errors for Schema
-properties.items.items.properties.points.enum.0
-  Input should be a valid string [type=string_type, input_value=1, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.1
-  Input should be a valid string [type=string_type, input_value=2, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.2
-  Input should be a valid string [type=string_type, input_value=3, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.3
-  Input should be a valid string [type=string_type, input_value=5, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.4
-  Input should be a valid string [type=string_type, input_value=8, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.5
-  Input should be a valid string [type=string_type, input_value=13, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
-properties.items.items.properties.points.enum.6
-  Input should be a valid string [type=string_type, input_value=21, input_type=int]
-    For further information visit https://errors.pydantic.dev/2.14/v/string_type
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/models/google_llm.py", line 413, in generate_content_async
+    raise _ResourceExhaustedError(ce) from ce
+google.adk.models.google_llm._ResourceExhaustedError: 
+On how to mitigate this issue, please refer to:
+
+https://google.github.io/adk-docs/agents/models/google-gemini/#error-code-429-resource_exhausted
+
+
+429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 7h55m51.232395115s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.8-flash', 'location': 'global'}, 'quotaValue': '20'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '28551s'}]}}

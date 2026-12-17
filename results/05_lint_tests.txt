@@ -1,6 +1,6 @@
 == 5. Lint і інтеграційний тест
   ▸ uv sync --dev --extra lint
-Resolved 183 packages in 0.88ms
+Resolved 183 packages in 1ms
 Installed 3 packages in 24ms
  + codespell==2.4.3
  + ruff==0.17.7
