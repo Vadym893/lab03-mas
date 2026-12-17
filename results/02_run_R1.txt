@@ -240,9 +240,9 @@ google.adk.workflow._errors.DynamicNodeFailError: Dynamic node sprint_team faile
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/run_cli.py", line 122, in <module>
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/run_cli.py", line 125, in <module>
     main()
-  File "/home/vadym/ai-agents/lab03-mas/sprint-team/run_cli.py", line 89, in main
+  File "/home/vadym/ai-agents/lab03-mas/sprint-team/run_cli.py", line 92, in main
     result = asyncio.run(run_once(agent, request))
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run

@@ -1,7 +1,7 @@
 == 5. Lint і інтеграційний тест
   ▸ uv sync --dev --extra lint
-Resolved 183 packages in 0.85ms
-Installed 3 packages in 22ms
+Resolved 183 packages in 0.88ms
+Installed 3 packages in 24ms
  + codespell==2.4.3
  + ruff==0.17.7
  + ty==1.4.0
@@ -22,118 +22,14 @@ asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=sessi
 collecting ... collected 4 items
 
 tests/integration/test_agent.py::test_agent_stream PASSED                [ 25%]
-tests/integration/test_server_e2e.py::test_adk_run_sse ERROR             [ 50%]
-tests/integration/test_server_e2e.py::test_a2a_chat_stream ERROR         [ 75%]
-tests/integration/test_server_e2e.py::test_agent_card ERROR              [100%]
+tests/integration/test_server_e2e.py::test_adk_run_sse PASSED            [ 50%]
+tests/integration/test_server_e2e.py::test_a2a_chat_stream PASSED        [ 75%]
+tests/integration/test_server_e2e.py::test_agent_card PASSED             [100%]
 
-==================================== ERRORS ====================================
-______________________ ERROR at setup of test_adk_run_sse ______________________
-
-request = <SubRequest 'server_fixture' for <Function test_adk_run_sse>>
-
-    @pytest.fixture(scope="session")
-    def server_fixture(request: Any) -> Iterator[subprocess.Popen[str]]:
-        """Pytest fixture to start and stop the server for testing."""
-        logger.info("Starting server process")
-        server_process = start_server()
-        if not wait_for_server():
->           pytest.fail("Server failed to start")
-E           Failed: Server failed to start
-
-tests/integration/test_server_e2e.py:120: Failed
------------------------------- Captured log setup ------------------------------
-ERROR    test_server_e2e:test_server_e2e.py:59 Traceback (most recent call last):
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen runpy>", line 198, in _run_module_as_main
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen runpy>", line 88, in _run_code
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/uvicorn/__main__.py", line 4, in <module>
-ERROR    test_server_e2e:test_server_e2e.py:59 uvicorn.main()
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/click/core.py", line 1653, in __call__
-ERROR    test_server_e2e:test_server_e2e.py:59 return self.main(*args, **kwargs)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/click/core.py", line 1560, in main
-ERROR    test_server_e2e:test_server_e2e.py:59 rv = self.invoke(ctx)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/click/core.py", line 1414, in invoke
-ERROR    test_server_e2e:test_server_e2e.py:59 return ctx.invoke(self.callback, **ctx.params)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/click/core.py", line 911, in invoke
-ERROR    test_server_e2e:test_server_e2e.py:59 return callback(*args, **kwargs)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 476, in main
-ERROR    test_server_e2e:test_server_e2e.py:59 run(
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/uvicorn/main.py", line 654, in run
-ERROR    test_server_e2e:test_server_e2e.py:59 config.load_app()
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/uvicorn/config.py", line 437, in load_app
-ERROR    test_server_e2e:test_server_e2e.py:59 return import_from_string(self.app)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/uvicorn/importer.py", line 19, in import_from_string
-ERROR    test_server_e2e:test_server_e2e.py:59 module = importlib.import_module(module_str)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/importlib/__init__.py", line 90, in import_module
-ERROR    test_server_e2e:test_server_e2e.py:59 return _bootstrap._gcd_import(name[level:], package, level)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen importlib._bootstrap_external>", line 999, in exec_module
-ERROR    test_server_e2e:test_server_e2e.py:59 File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/app/fast_api_app.py", line 65, in <module>
-ERROR    test_server_e2e:test_server_e2e.py:59 app: FastAPI = get_fast_api_app(
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/cli/fast_api.py", line 444, in get_fast_api_app
-ERROR    test_server_e2e:test_server_e2e.py:59 app = adk_web_server.get_fast_api_app(
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/cli/dev_server.py", line 1438, in get_fast_api_app
-ERROR    test_server_e2e:test_server_e2e.py:59 app = super().get_fast_api_app(**kwargs)
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 1526, in get_fast_api_app
-ERROR    test_server_e2e:test_server_e2e.py:59 _setup_telemetry(
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 906, in _setup_telemetry
-ERROR    test_server_e2e:test_server_e2e.py:59 _setup_gcp_telemetry(internal_processors)
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/adk/cli/api_server.py", line 948, in _setup_gcp_telemetry
-ERROR    test_server_e2e:test_server_e2e.py:59 credentials, project_id = google.auth.default(scopes=[_CLOUD_PLATFORM_SCOPE])
-ERROR    test_server_e2e:test_server_e2e.py:59 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ERROR    test_server_e2e:test_server_e2e.py:59 File "/home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/google/auth/_default.py", line 750, in default
-ERROR    test_server_e2e:test_server_e2e.py:59 raise exceptions.DefaultCredentialsError(_CLOUD_SDK_MISSING_CREDENTIALS)
-ERROR    test_server_e2e:test_server_e2e.py:59 google.auth.exceptions.DefaultCredentialsError: Your default credentials were not found. To set up Application Default Credentials, see https://cloud.google.com/docs/authentication/external/set-up-adc for more information.
-ERROR    test_server_e2e:test_server_e2e.py:110 Server did not become ready within 90 seconds
-____________________ ERROR at setup of test_a2a_chat_stream ____________________
-
-request = <SubRequest 'server_fixture' for <Function test_adk_run_sse>>
-
-    @pytest.fixture(scope="session")
-    def server_fixture(request: Any) -> Iterator[subprocess.Popen[str]]:
-        """Pytest fixture to start and stop the server for testing."""
-        logger.info("Starting server process")
-        server_process = start_server()
-        if not wait_for_server():
->           pytest.fail("Server failed to start")
-E           Failed: Server failed to start
-
-tests/integration/test_server_e2e.py:120: Failed
-______________________ ERROR at setup of test_agent_card _______________________
-
-request = <SubRequest 'server_fixture' for <Function test_adk_run_sse>>
-
-    @pytest.fixture(scope="session")
-    def server_fixture(request: Any) -> Iterator[subprocess.Popen[str]]:
-        """Pytest fixture to start and stop the server for testing."""
-        logger.info("Starting server process")
-        server_process = start_server()
-        if not wait_for_server():
->           pytest.fail("Server failed to start")
-E           Failed: Server failed to start
-
-tests/integration/test_server_e2e.py:120: Failed
 =============================== warnings summary ===============================
 .venv/lib/python3.12/site-packages/a2a/utils/telemetry.py:119
   /home/vadym/ai-agents/lab03-mas/sprint-team/.venv/lib/python3.12/site-packages/a2a/utils/telemetry.py:119: DeprecationWarning: Legacy A2A tracing is deprecated and will be removed soon. Use a2a.plugins.otel.OpenTelemetryPlugin, or set OTEL_INSTRUMENTATION_A2A_SDK_ENABLED=false.
     warnings.warn(
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-=========================== short test summary info ============================
-ERROR tests/integration/test_server_e2e.py::test_adk_run_sse - Failed: Server...
-ERROR tests/integration/test_server_e2e.py::test_a2a_chat_stream - Failed: Se...
-ERROR tests/integration/test_server_e2e.py::test_agent_card - Failed: Server ...
-============== 1 passed, 1 warning, 3 errors in 87.86s (0:01:27) ===============
+========================= 4 passed, 1 warning in 2.90s =========================
