@@ -2,6 +2,7 @@
 
 import os
 
+from dotenv import load_dotenv
 from google.adk import Workflow
 from google.adk.apps import App
 from google.adk.models import Gemini
@@ -12,6 +13,7 @@ from google.genai import types
 from .agents import build_agents
 from .nodes import capacity_check, estimate_check, gate, intake, publish, reject
 
+load_dotenv()  # GEMINI_MODEL з .env до читання моделі
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 
 
